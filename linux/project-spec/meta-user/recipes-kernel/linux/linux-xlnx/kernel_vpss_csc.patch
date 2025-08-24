@@ -1,0 +1,15 @@
+diff --git a/drivers/media/platform/xilinx/xilinx-vpss-csc.c b/drivers/media/platform/xilinx/xilinx-vpss-csc.c
+index 9eeca08e1..4341590b5 100644
+--- a/drivers/media/platform/xilinx/xilinx-vpss-csc.c
++++ b/drivers/media/platform/xilinx/xilinx-vpss-csc.c
+@@ -43,8 +43,8 @@
+ #define XV_CSC_SCALE_FACTOR	(4096)
+ /* This a VPSS CSC specific macro used to calculate Contrast */
+ #define XV_CSC_DIVISOR		(10000)
+-#define XV_CSC_DEFAULT_HEIGHT	(720)
+-#define XV_CSC_DEFAULT_WIDTH	(1280)
++#define XV_CSC_DEFAULT_HEIGHT	(1080)
++#define XV_CSC_DEFAULT_WIDTH	(1920)
+ #define XV_CSC_K_MAX_ROWS	(3)
+ #define XV_CSC_K_MAX_COLUMNS	(3)
+ #define XV_CSC_MIN_WIDTH	(64)

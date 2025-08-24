@@ -1,0 +1,9 @@
+[Unit]
+Description=myapp-init
+  
+[Service]
+ExecStart=/usr/bin/myapp-init
+StandardOutput=journal+console
+  
+[Install]
+WantedBy=multi-user.target

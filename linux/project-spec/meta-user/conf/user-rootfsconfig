@@ -1,0 +1,33 @@
+#Note: Mention Each package in individual line
+#These packages will get added into rootfs menu entry
+
+CONFIG_gpio-demo
+CONFIG_peekpoke
+CONFIG_opencv
+CONFIG_cmake
+CONFIG_nano
+CONFIG_mymodule
+CONFIG_testopencv
+CONFIG_freertos-hello-world-r50
+CONFIG_gstreamer1.0-plugins-ugly
+CONFIG_x264
+CONFIG_vitis-ai-library
+CONFIG_vitis-ai-library-dev
+CONFIG_vitis-ai-library-dbg
+CONFIG_dnf
+CONFIG_nfs-utils
+CONFIG_resize-part
+CONFIG_packagegroup-petalinux-self-hosted
+CONFIG_cmake
+CONFIG_opencl-clhpp-dev
+CONFIG_opencl-headers-dev
+CONFIG_packagegroup-petalinux-opencv
+CONFIG_packagegroup-petalinux-opencv-dev
+CONFIG_packagegroup-petalinux-x11
+CONFIG_packagegroup-petalinux-v4lutils
+CONFIG_packagegroup-petalinux-matchbox
+CONFIG_packagegroup-petalinux-gstreamer
+CONFIG_my-tpg
+CONFIG_vpss-deint
+CONFIG_myapp-init
+CONFIG_my-vpss-csc

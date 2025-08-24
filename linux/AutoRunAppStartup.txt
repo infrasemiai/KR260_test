@@ -1,0 +1,168 @@
+1. Create a library using PetaLinux tools
+$ petalinux-create -t apps --template install -n myapp-init --enable
+
+
+2. Create the file <plnx-proj-root>/project-spec/meta-user/recipes-apps/myapp-init/files/myapp-init.service.
+[Unit]
+Description=myapp-init
+  
+[Service]
+ExecStart=/usr/bin/myapp-init
+StandardOutput=journal+console
+  
+[Install]
+WantedBy=multi-user.target
+
+
+3. Edit the file <plnx-proj-root>/project-spec/meta-user/recipes-apps/myapp-init/myappinit.bb. The file should look like the following:
+#this file is the myapp-init recipe.
+#
+  
+SUMMARY = "Simple myapp-init application"
+SECTION = "PETALINUX/apps"
+LICENSE = "MIT"
+  
+LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
+  
+SRC_URI = "file://myapp-init \
+        file://myapp-init.service \
+"
+  
+S = "${WORKDIR}"
+  
+FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
+  
+inherit update-rc.d systemd
+  
+INITSCRIPT_NAME = "myapp-init"
+INITSCRIPT_PARAMS = "start 99 S ."
+  
+SYSTEMD_PACKAGES = "${PN}"
+SYSTEMD_SERVICE:${PN} = "myapp-init.service"
+SYSTEMD_AUTO_ENABLE:${PN} = "enable"
+  
+do_install() {
+        if ${@bb.utils.contains('DISTRO_FEATURES', 'sysvinit', 'true', 'false', d)}; then
+                install -d ${D}${sysconfdir}/init.d/
+                install -m 0755 ${WORKDIR}/myapp-init ${D}${sysconfdir}/init.d/
+        fi
+  
+        install -d ${D}${bindir}
+        install -m 0755 ${WORKDIR}/myapp-init ${D}${bindir}/
+        install -d ${D}${systemd_system_unitdir}
+        install -m 0644 ${WORKDIR}/myapp-init.service ${D}${systemd_system_unitdir}
+}
+  
+FILES:${PN} += "${@bb.utils.contains('DISTRO_FEATURES','sysvinit','${sysconfdir}/*', '', d)}"
+
+
+
+4. To run myapp as daemon, edit the file <plnx-proj-root>/project-spec/meta-user/recipes-apps/myapp-init/files/myapp-init
+#!/bin/sh
+DAEMON=/usr/bin/myapp-init
+start ()
+{
+        echo " Starting myapp-init"
+		sh /home/root/autorun.sh
+        start-stop-daemon -S -o --background -x $DAEMON
+}
+stop ()
+{
+        echo " Stoping myapp-init"
+        start-stop-daemon -K -x $DAEMON
+}
+restart()
+{
+        stop
+        start
+}
+ 
+[ -e $DAEMON ] || exit 1
+ 
+        case "$1" in
+                start)
+                        start; ;;
+                stop)
+                        stop; ;;
+                restart)
+                        restart; ;;
+                *)
+                        echo "Usage: $0 {start|stop|restart}"
+                        exit 1
+        esac
+exit $?
+
+
+
+
+5. Swich Systemd to Systemv
+$ petalinux-config -c rootfs
+	Image Feature -> Init-manager (sysvinit)
+
+6. Build ptoject
+$ petalinux-build
+
+
+7. Sua file /etc/network/interface
+
+# /etc/network/interfaces -- configuration file for ifup(8), ifdown(8)
+# The loopback interface
+auto lo
+iface lo inet loopback
+
+# Wireless interfaces
+iface wlan0 inet dhcp
+	wireless_mode managed
+	wireless_essid any
+	wpa-driver wext
+	wpa-conf /etc/wpa_supplicant.conf
+
+iface atml0 inet dhcp
+
+# Wired or wireless interfaces
+auto eth0
+iface eth0 inet static
+	address 192.168.1.10
+	netmask 255.255.255.0
+	gateway 192.168.1.1
+auto eth1
+iface eth1 inet static
+	address 172.21.100.10
+	netmask 255.255.255.0
+	gateway 172.21.100.1
+
+# Ethernet/RNDIS gadget (g_ether)
+# ... or on host side, usbnet and random hwaddr
+iface usb0 inet static
+	address 192.168.7.2
+	netmask 255.255.255.0
+	network 192.168.7.0
+	gateway 192.168.7.1
+
+# Bluetooth networking
+iface bnep0 inet dhcp
+
+
+8. Tao file autorun.sh tai /home/root cua fpga va them noi dung sau
+echo "Starting autorun.sh"
+echo "modprobe mydriver"
+echo "autorun myapp
+route add -net 224.0.0.0 netmask 240.0.0.0 dev eth1
+cd /home/root/test && { nohup ./test & }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
